@@ -15,48 +15,48 @@ A Java Swing desktop application for calculating and displaying personalized dai
 
 **Key files and packages:**
 
-- ui/MainFrame.java
+- **ui/MainFrame.java**
 
      Main application window using CardLayout to switch between screens: LOGIN, DASHBOARD, INPUT, TABLE.
 ​
 
-- ui/screens/LoginScreen.java
+- **ui/screens/LoginScreen.java**
 
      Login form UI, uses AuthService for credential validation and then shows the dashboard screen.
 ​
 
-- ui/screens/DashboardScreen.java
+- **ui/screens/DashboardScreen.java**
 
      Menu-style dashboard with buttons for Input Data, View Table, Logout, and Exit.
 ​
 
-- ui/screens/InputScreen.java
+- **ui/screens/InputScreen.java**
 
      Form for entering user profile and activity data.
 
      Calls CalculatorService to compute BMR and macro recommendations and then saves them through CSVService.
 
-- ui/screens/TableScreen.java
+- **ui/screens/TableScreen.java**
 
      Loads data from user_nutritional_data.csv and displays it in a Swing table.
 ​
-- service/CalculatorService.java
+- **service/CalculatorService.java**
 
      Contains methods to calculate BMR and recommended carbs, proteins, fats, and calories.
 
-- service/CSVService.java
+- **service/CSVService.java**
 
      Handles reading and writing of records to user_nutritional_data.csv.
 ​
-- service/AuthService.java
+- **service/AuthService.java**
 
      Simple authentication logic used by LoginScreen.
 
-- model/NutritionData.java, model/UserProfile.java
+- **model/NutritionData.java, model/UserProfile.java**
 
      Data models representing user input and calculated nutrition values.
 
-- user_nutritional_data.csv
+- **user_nutritional_data.csv**
 
      Dataset containing columns: Gender, Age, Daily meals frequency, Physical exercise, Height, Weight, BMR, Carbs, Proteins, Fats, Calories.
 ​
