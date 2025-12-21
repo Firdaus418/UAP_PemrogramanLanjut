@@ -2,11 +2,14 @@ package ui.screens;
 
 import ui.MainFrame;
 import utils.AuthService;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.io.File;
 
 public class LoginScreen extends JPanel {
+
     private JTextField usernameField;
     private JPasswordField passwordField;
     private JButton loginButton;
@@ -31,8 +34,25 @@ public class LoginScreen extends JPanel {
         gbc.gridwidth = 2;
         add(titleLabel, gbc);
 
-        gbc.gridwidth = 1;
         gbc.gridy = 1;
+
+        File imageFile = new File("src/images/Icon.png");
+        System.out.println("Looking for image at: " + imageFile.getAbsolutePath());
+
+        if (imageFile.exists()) {
+            ImageIcon icon = new ImageIcon(imageFile.getAbsolutePath());
+            Image img = icon.getImage().getScaledInstance(
+                    250, 224, Image.SCALE_SMOOTH
+            );
+            JLabel imageLabel = new JLabel(new ImageIcon(img));
+            add(imageLabel, gbc);
+        } else {
+            System.out.println("ERROR: Image file not found!");
+        }
+
+        gbc.gridwidth = 1;
+
+        gbc.gridy = 2;
         gbc.gridx = 0;
         add(new JLabel("Username:"), gbc);
 
@@ -40,7 +60,7 @@ public class LoginScreen extends JPanel {
         usernameField = new JTextField(15);
         add(usernameField, gbc);
 
-        gbc.gridy = 2;
+        gbc.gridy = 3;
         gbc.gridx = 0;
         add(new JLabel("Password:"), gbc);
 
@@ -48,9 +68,10 @@ public class LoginScreen extends JPanel {
         passwordField = new JPasswordField(15);
         add(passwordField, gbc);
 
-        gbc.gridy = 3;
+        gbc.gridy = 4;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
+
         loginButton = new JButton("Login");
         loginButton.setBackground(new Color(0, 102, 204));
         loginButton.setForeground(Color.BLACK);
@@ -58,7 +79,8 @@ public class LoginScreen extends JPanel {
         loginButton.setPreferredSize(new Dimension(200, 40));
         add(loginButton, gbc);
 
-        gbc.gridy = 4;
+        // ===== HINT =====
+        gbc.gridy = 5;
         JLabel hintLabel = new JLabel("Hint: admin / Cisco123");
         hintLabel.setFont(new Font("Arial", Font.ITALIC, 12));
         hintLabel.setForeground(Color.GRAY);
@@ -73,10 +95,12 @@ public class LoginScreen extends JPanel {
         String password = new String(passwordField.getPassword()).trim();
 
         if (username.isEmpty() || password.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
+            JOptionPane.showMessageDialog(
+                    this,
                     "Please enter both username and password",
                     "Login Error",
-                    JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.WARNING_MESSAGE
+            );
             return;
         }
 
@@ -85,10 +109,12 @@ public class LoginScreen extends JPanel {
             passwordField.setText("");
             mainFrame.showScreen("DASHBOARD");
         } else {
-            JOptionPane.showMessageDialog(this,
+            JOptionPane.showMessageDialog(
+                    this,
                     "Invalid username or password",
                     "Login Failed",
-                    JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.ERROR_MESSAGE
+            );
             passwordField.setText("");
             usernameField.requestFocus();
         }

@@ -16,7 +16,8 @@ public class DashboardScreen extends JPanel {
     private void initializeUI() {
         setLayout(new BorderLayout());
 
-        JPanel headerPanel = new JPanel();
+        // HEADER (layout fixed for vertical centering)
+        JPanel headerPanel = new JPanel(new GridBagLayout());
         headerPanel.setBackground(new Color(0, 102, 204));
         headerPanel.setPreferredSize(new Dimension(getWidth(), 80));
 
