@@ -34,7 +34,11 @@ public class LoginScreen extends JPanel {
         gbc.gridwidth = 2;
         add(titleLabel, gbc);
 
+        // ===== IMAGE =====
         gbc.gridy = 1;
+
+        // 🔽 reduce space below image ONLY
+        gbc.insets = new Insets(5, 10, 2, 10);
 
         File imageFile = new File("src/images/Icon.png");
         System.out.println("Looking for image at: " + imageFile.getAbsolutePath());
@@ -42,7 +46,7 @@ public class LoginScreen extends JPanel {
         if (imageFile.exists()) {
             ImageIcon icon = new ImageIcon(imageFile.getAbsolutePath());
             Image img = icon.getImage().getScaledInstance(
-                    250, 224, Image.SCALE_SMOOTH
+                    200, 180, Image.SCALE_SMOOTH
             );
             JLabel imageLabel = new JLabel(new ImageIcon(img));
             add(imageLabel, gbc);
@@ -50,8 +54,11 @@ public class LoginScreen extends JPanel {
             System.out.println("ERROR: Image file not found!");
         }
 
+        // 🔁 restore normal spacing
+        gbc.insets = new Insets(10, 10, 10, 10);
         gbc.gridwidth = 1;
 
+        // ===== USERNAME =====
         gbc.gridy = 2;
         gbc.gridx = 0;
         add(new JLabel("Username:"), gbc);
@@ -60,6 +67,7 @@ public class LoginScreen extends JPanel {
         usernameField = new JTextField(15);
         add(usernameField, gbc);
 
+        // ===== PASSWORD =====
         gbc.gridy = 3;
         gbc.gridx = 0;
         add(new JLabel("Password:"), gbc);
@@ -68,6 +76,7 @@ public class LoginScreen extends JPanel {
         passwordField = new JPasswordField(15);
         add(passwordField, gbc);
 
+        // ===== LOGIN BUTTON =====
         gbc.gridy = 4;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
