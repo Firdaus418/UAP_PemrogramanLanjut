@@ -1,0 +1,102 @@
+package ui.screens;
+
+import ui.MainFrame;
+import utils.AuthService;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+
+public class LoginScreen extends JPanel {
+    private JTextField usernameField;
+    private JPasswordField passwordField;
+    private JButton loginButton;
+    private MainFrame mainFrame;
+
+    public LoginScreen(MainFrame mainFrame) {
+        this.mainFrame = mainFrame;
+        initializeUI();
+    }
+
+    private void initializeUI() {
+        setLayout(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10);
+
+        JLabel titleLabel = new JLabel("Nutrition System Login");
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titleLabel.setForeground(new Color(0, 102, 204));
+
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
+        add(titleLabel, gbc);
+
+        gbc.gridwidth = 1;
+        gbc.gridy = 1;
+        gbc.gridx = 0;
+        add(new JLabel("Username:"), gbc);
+
+        gbc.gridx = 1;
+        usernameField = new JTextField(15);
+        add(usernameField, gbc);
+
+        gbc.gridy = 2;
+        gbc.gridx = 0;
+        add(new JLabel("Password:"), gbc);
+
+        gbc.gridx = 1;
+        passwordField = new JPasswordField(15);
+        add(passwordField, gbc);
+
+        gbc.gridy = 3;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        loginButton = new JButton("Login");
+        loginButton.setBackground(new Color(0, 102, 204));
+        loginButton.setForeground(Color.BLACK);
+        loginButton.setFont(new Font("Arial", Font.BOLD, 14));
+        loginButton.setPreferredSize(new Dimension(200, 40));
+        add(loginButton, gbc);
+
+        gbc.gridy = 4;
+        JLabel hintLabel = new JLabel("Hint: admin / Cisco123");
+        hintLabel.setFont(new Font("Arial", Font.ITALIC, 12));
+        hintLabel.setForeground(Color.GRAY);
+        add(hintLabel, gbc);
+
+        loginButton.addActionListener(this::performLogin);
+        passwordField.addActionListener(this::performLogin);
+    }
+
+    private void performLogin(ActionEvent e) {
+        String username = usernameField.getText().trim();
+        String password = new String(passwordField.getPassword()).trim();
+
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter both username and password",
+                    "Login Error",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (AuthService.authenticate(username, password)) {
+            usernameField.setText("");
+            passwordField.setText("");
+            mainFrame.showScreen("DASHBOARD");
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Invalid username or password",
+                    "Login Failed",
+                    JOptionPane.ERROR_MESSAGE);
+            passwordField.setText("");
+            usernameField.requestFocus();
+        }
+    }
+
+    public void reset() {
+        usernameField.setText("");
+        passwordField.setText("");
+        usernameField.requestFocus();
+    }
+}
