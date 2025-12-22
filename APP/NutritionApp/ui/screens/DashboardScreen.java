@@ -23,7 +23,7 @@ public class DashboardScreen extends JPanel {
 
         JLabel titleLabel = new JLabel("Nutrition Dashboard");
         titleLabel.setFont(new Font("Arial", Font.BOLD, 28));
-        titleLabel.setForeground(Color.BLACK);
+        titleLabel.setForeground(Color.WHITE);
         headerPanel.add(titleLabel);
 
         add(headerPanel, BorderLayout.NORTH);
@@ -32,10 +32,10 @@ public class DashboardScreen extends JPanel {
         menuPanel.setBorder(BorderFactory.createEmptyBorder(50, 100, 50, 100));
         menuPanel.setBackground(new Color(240, 240, 240));
 
-        JButton inputButton = createMenuButton("Input Data", "➕", new Color(76, 175, 80));
-        JButton tableButton = createMenuButton("View Table", "📋", new Color(33, 150, 243));
-        JButton exitButton = createMenuButton("Exit", "🚪", new Color(244, 67, 54));
-        JButton logoutButton = createMenuButton("Logout", "🔒", new Color(255, 152, 0));
+        JButton inputButton = createMenuButton("Input Data\n", "➕", new Color(76, 175, 80));
+        JButton tableButton = createMenuButton("View Table\n", "📋", new Color(33, 150, 243));
+        JButton exitButton = createMenuButton("Exit\n", "🚪", new Color(244, 67, 54));
+        JButton logoutButton = createMenuButton("Logout\n", "🔒", new Color(255, 152, 0));
 
         menuPanel.add(inputButton);
         menuPanel.add(tableButton);
@@ -80,26 +80,69 @@ public class DashboardScreen extends JPanel {
     }
 
     private JButton createMenuButton(String text, String icon, Color color) {
-        JButton button = new JButton("<html><center><span style='font-size:24px'>" + icon +
-                "</span><br>" + text + "</center></html>");
+        JButton button = new JButton(
+                "<html>" +
+                        "<div style='display:flex; align-items:center;'>" +
+                        "<span style='display:inline-block; width:32px; text-align:center; font-size:26px; margin-right:12px'>" +
+                        icon +
+                        "</span>" +
+                        "<span style='font-size:18px'>" + text + "</span>" +
+                        "</div>" +
+                        "</html>"
+        );
+
         button.setBackground(color);
-        button.setForeground(Color.BLACK);
+        button.setForeground(Color.WHITE);
         button.setFont(new Font("Arial", Font.BOLD, 16));
         button.setFocusPainted(false);
-        button.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+        button.setContentAreaFilled(false); // for rounded paint
+        button.setOpaque(false);
 
+        // Comfortable padding + GridLayout-proof sizing
+        button.setBorder(BorderFactory.createEmptyBorder(18, 24, 18, 24));
+        button.setMinimumSize(new Dimension(260, 80));
+
+        // Rounded corners + hover animation
+        JButton finalButton = button;
         button.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                button.setBackground(color.darker());
+            public void mouseEntered(java.awt.event.MouseEvent e) {
+                finalButton.putClientProperty("bg", color.darker());
+                finalButton.repaint();
             }
 
             @Override
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                button.setBackground(color);
+            public void mouseExited(java.awt.event.MouseEvent e) {
+                finalButton.putClientProperty("bg", color);
+                finalButton.repaint();
             }
         });
 
+        // Custom paint for rounded background
+        button = new JButton(button.getText()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                Color bg = (Color) getClientProperty("bg");
+                if (bg == null) bg = color;
+                g2.setColor(bg);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 24, 24);
+                g2.dispose();
+                super.paintComponent(g);
+            }
+        };
+
+        // Re-apply essentials after wrap
+        button.setForeground(Color.WHITE);
+        button.setFont(new Font("Arial", Font.BOLD, 16));
+        button.setFocusPainted(false);
+        button.setContentAreaFilled(false);
+        button.setBorder(BorderFactory.createEmptyBorder(18, 24, 18, 24));
+        button.setMinimumSize(new Dimension(260, 80));
+        button.putClientProperty("bg", color);
+
         return button;
     }
+
 }
